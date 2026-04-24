@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Corpus Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div class="page">
+
+    <header>
+      <div class="header-badge">NLP Task 2</div>
+      <h1>AI Corpus <span>Chatbot</span></h1>
+      <p>Answers are generated only from our scraped corpus.</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="chatbot">💬 Chatbot</button>
+      <button class="tab" data-tab="corpus">📚 Corpus</button>
+      <button class="tab" data-tab="pipeline">⚙️ Pipeline</button>
+    </div>
+
+    <!-- CHATBOT PANEL -->
+    <div id="tab-chatbot" class="panel active">
+      <div class="chat-window">
+        <div class="messages" id="messages">
+          <div class="msg bot">
+            <div class="avatar">🤖</div>
+            <div class="bubble">Hello! Ask me anything about <strong>Artificial Intelligence</strong>. I only answer from our scraped corpus.</div>
+          </div>
+        </div>
+        <div class="suggestions">
+          <button class="chip">What is AI?</button>
+          <button class="chip">Explain deep learning</button>
+          <button class="chip">Applications of AI</button>
+          <button class="chip">What is NLP?</button>
+        </div>
+        <div class="input-row">
+          <input type="text" id="userInput" placeholder="Ask about Artificial Intelligence..."/>
+          <button id="sendBtn">Send ↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORPUS PANEL -->
+    <div id="tab-corpus" class="panel">
+      <div id="corpus-list">Loading corpus...</div>
+    </div>
+
+    <!-- PIPELINE PANEL -->
+    <div id="tab-pipeline" class="panel">
+      <ol class="pipeline-list">
+        <li><strong>Source Selection</strong> – Wikipedia, Wikipedia Applications page</li>
+        <li><strong>Web Scraping</strong> – Python requests + BeautifulSoup extracts page text</li>
+        <li><strong>Preprocessing</strong> – Remove citations, ads, scripts, collapse whitespace</li>
+        <li><strong>Corpus Assembly</strong> – Save all documents as structured corpus.json</li>
+        <li><strong>Retrieval QA</strong> – Keyword match query → extract best sentences → return answer</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <script src="/static/chatbot.js"></script>
+</body>
+</html>
